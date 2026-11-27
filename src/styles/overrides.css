@@ -1,0 +1,484 @@
+/* Template additions on top of studio.css (kept separate so studio.css stays the reference). */
+
+/* Footer wordmark scales down for names longer than 7 characters (--wm-scale set in Footer.tsx). */
+.footer-wordmark {
+  font-size: calc(var(--wm-scale, 1) * clamp(100px, 24vw, 400px));
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .footer-wordmark {
+    font-size: calc(var(--wm-scale, 1) * 25vw);
+  }
+}
+
+/* ── Accent words in headings: "**paid back.**" in config ───────────────────── */
+.hero-heading h1 strong,
+.studio-closing h2 strong {
+  font-weight: inherit;
+  color: #3f2395;
+}
+.studio-closing h2 strong {
+  color: #a58bf2;
+}
+
+/* Header: a link CTA sits right of the mobile menu (the wallet button already did). */
+@media (max-width: 900px) {
+  .header .header-cta {
+    display: inline-flex;
+    margin-left: auto;
+    white-space: nowrap;
+    min-height: 40px;
+    font-size: 12px;
+    padding: 9px 14px;
+    gap: 8px;
+  }
+  .header > nav + .mobile-nav {
+    margin-left: auto;
+  }
+}
+@media (max-width: 600px) {
+  .header .header-cta svg {
+    display: none;
+  }
+}
+
+/* Stage slip keeps its spacing; positive pins (not warnings). */
+.source-slip code {
+  white-space: pre;
+}
+.evidence-slip .finding-pin {
+  color: #5036a1;
+}
+.inline-evidence em {
+  background: #f7b98033;
+  color: #8a4a1c;
+}
+
+/* ── Return loop on the hero stage (config: stage.returnLoop) ───────────────── */
+.return-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+.return-loop path {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.return-loop .loop-in {
+  stroke: #e98a52;
+  stroke-dasharray: 2 6;
+}
+.return-loop .loop-out {
+  stroke: #6843dc;
+  stroke-dasharray: 2 6;
+}
+.return-loop .loop-ret {
+  stroke: #6843dc;
+  stroke-dasharray: 6 6;
+  opacity: 0.75;
+}
+.return-loop .loop-dot .core {
+  fill: #e98a52;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.return-loop .loop-dot .halo {
+  fill: #e98a52;
+  opacity: 0.2;
+}
+.return-loop .loop-dot.is-back .core,
+.return-loop .loop-dot.is-back .halo {
+  fill: #6843dc;
+}
+.return-chip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #faf7ff;
+  border: 1px solid #c9b9e4;
+  color: #4a2f86;
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.return-chip svg {
+  width: 14px;
+  height: 14px;
+}
+.optical-core::after {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 #6843dc00;
+  transition: box-shadow 0.45s ease;
+  pointer-events: none;
+}
+.optical-core.flash::after {
+  box-shadow: 0 0 60px 18px #6843dc40;
+  transition: box-shadow 0.06s ease;
+}
+.evidence-slip.landed h2 {
+  animation: rebate-land 0.6s ease;
+}
+@keyframes rebate-land {
+  40% {
+    color: #6843dc;
+  }
+}
+.optical-stage .source-slip code b {
+  color: #f7b980;
+}
+@media (max-width: 600px) {
+  .return-chip {
+    display: none;
+  }
+}
+
+/* ── REBATE product UI ──────────────────────────────────────────────────────── */
+.workbench.rebate-check {
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+}
+.address-form {
+  display: grid;
+  gap: 12px;
+}
+.address-form input {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.form-warn {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 7px;
+  background: #4a3326;
+  color: #ffd2b2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.key-note {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0;
+  padding: 16px;
+  border: 1px solid #4d4568;
+  border-radius: 8px;
+  background: #ffffff08;
+}
+.key-note svg {
+  color: #b9a5f3;
+  margin-top: 2px;
+}
+.key-note p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #cfc6e4;
+}
+.key-note strong {
+  color: #fff;
+}
+.pane-facts {
+  margin: 0;
+  font-size: 12px;
+}
+.pane-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid #3b3550;
+}
+.pane-facts dt {
+  color: #a79fbe;
+}
+.pane-facts dd {
+  margin: 0;
+  color: #ece6fb;
+  text-align: right;
+}
+.pane-facts a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pill.dark-pill {
+  background: transparent;
+  color: #d9cff5;
+  border-color: #5d5480;
+}
+.mini-steps {
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 2.2;
+  color: #5d5572;
+}
+.fee-summary .reading-number {
+  color: #3a2470;
+}
+.fee-table .report-row {
+  grid-template-columns: minmax(0, 1.4fr) 0.5fr 0.7fr 0.7fr;
+}
+.fee-table .mono {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.fee-table .mono.strong {
+  color: #20242c;
+  font-weight: 500;
+}
+.term-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.term-logo {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #ece6f8;
+  color: #4a3a73;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  overflow: hidden;
+}
+.term-logo i {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.read-more {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.read-more .text-button {
+  min-height: 0;
+  padding: 0;
+}
+.rebate-box {
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid #d9dfe8;
+}
+.formula-rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e1e5ec;
+  font-size: 14px;
+}
+.formula-rows small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #6b6580;
+}
+.formula-rows strong {
+  font-family: var(--mono);
+  font-weight: 500;
+  white-space: nowrap;
+  color: #6b6580;
+}
+.formula-rows strong.binds {
+  color: #20242c;
+}
+.formula-rows .formula-total {
+  border-bottom: 0;
+}
+.formula-total strong {
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  color: #3f2395;
+}
+.claim-card {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px dashed #c3b6de;
+  border-radius: 9px;
+  background: #f6f3fc;
+}
+.claim-card > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.claim-card p {
+  font-size: 12px;
+  color: #5d5572;
+  margin: 0 0 14px;
+}
+.claim-receipt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px !important;
+  color: #30513b !important;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+.pot-summary .reading-number {
+  color: #3a2470;
+}
+.period-meter {
+  min-width: 260px;
+}
+.meter {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #d8cfea;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  background: #6843dc;
+  border-radius: 3px;
+}
+.pot-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.pot-value {
+  font-family: var(--mono);
+  font-size: 22px !important;
+  color: #20242c !important;
+  margin: 10px 0 !important;
+}
+.formula-heading {
+  margin-top: 8px;
+}
+.formula-card {
+  padding: 24px;
+  border: 1px solid #cdc3e2;
+  border-radius: 10px;
+  background: #fff;
+}
+.formula-card code {
+  display: block;
+  padding: 16px;
+  margin-bottom: 18px;
+  border-radius: 7px;
+  background: #2b2140;
+  color: #efe8ff;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.formula-card p {
+  font-size: 13px;
+  color: #56506b;
+}
+.terminal-search {
+  margin-bottom: 22px;
+  max-width: 520px;
+}
+.terminal-item summary {
+  gap: 14px;
+}
+.terminal-item summary strong {
+  flex-basis: auto !important;
+  font-size: 15px;
+}
+.terminal-item .location {
+  margin-left: auto;
+}
+.wallet-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.wallet-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 6px;
+  background: #f3f0f9;
+}
+.wallet-list code {
+  flex: 1;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.wallet-list .icon-button {
+  height: 34px;
+  width: 34px;
+  border-color: #cfc5e3;
+}
+.wallet-list .icon-button svg {
+  width: 16px;
+}
+@media (max-width: 850px) {
+  .workbench.rebate-check {
+    grid-template-columns: 1fr;
+  }
+  .pot-ledger {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .fee-table .report-row {
+    grid-template-columns: minmax(0, 1fr) 60px 72px;
+  }
+  .fee-table .report-row > :nth-child(3) {
+    display: none;
+  }
+  .fee-table .report-row.table-label {
+    display: grid;
+  }
+  .formula-total strong {
+    font-size: 24px;
+  }
+  .terminal-item .location {
+    margin-left: 0;
+    width: 100%;
+  }
+  .period-meter {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+.editor-pane .button:not(.secondary) {
+  background: #c9b8ff;
+  color: #1d1433;
+}
+.editor-pane .button:not(.secondary):hover {
+  background: #dacdff;
+}
+.pot-ledger .service-reading p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.pot-ledger .service-reading h3 {
+  font-size: 18px;
+}

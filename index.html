@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- %BRAND_*% values come from src/brand.ts (see vite.config.ts) -->
+    <meta name="theme-color" content="%BRAND_THEME_COLOR%" />
+    <meta name="description" content="%BRAND_DESCRIPTION%" />
+    <meta property="og:title" content="%BRAND_NAME% | %BRAND_HOME_TITLE%" />
+    <meta property="og:description" content="%BRAND_OG_DESCRIPTION%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/brand/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="%BRAND_MARK%" type="image/svg+xml" />
+    <link rel="icon" href="/assets/brand/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>%BRAND_NAME% | %BRAND_HOME_TITLE%</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="app"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
