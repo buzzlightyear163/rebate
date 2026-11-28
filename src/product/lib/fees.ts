@@ -138,27 +138,38 @@ async function heliusPage(addr: string, before: string | null): Promise<Page> {
 
 const RPC_PAGE = 40
 
-/** Fallback: free public RPC, 40 transactions per page, three at a time. */
+/**
+ * Fallback: free public RPC, 40 transactions per page, two at a time.
+ * If the endpoint starts rate limiting mid-page, the page stops at the first unread transaction and the
+ * next page resumes from there, so no fee payment is skipped.
+ */
 async function rpcPage(addr: string, before: string | null, alive: () => boolean): Promise<Page> {
   const sigs = await rpc<{ signature: string; err: unknown }[]>('getSignaturesForAddress', [addr, { limit: RPC_PAGE, ...(before ? { before } : {}) }])
-  const ok = sigs.filter((s) => !s.err)
-  const txs: Tx[] = []
+  const got: (Tx | null | undefined)[] = sigs.map((s) => (s.err ? null : undefined))
   let i = 0
-  let fail: Error | null = null
+  let limited = false
   const worker = async () => {
-    while (i < ok.length && !fail && alive()) {
-      const s = ok[i++]
+    while (i < sigs.length && !limited && alive()) {
+      const k = i++
+      if (got[k] === null) continue
       try {
-        const t = await rpc<RawTx | null>('getTransaction', [s.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }])
-        if (t) txs.push(normRaw(t, s.signature))
+        const t = await rpc<RawTx | null>('getTransaction', [sigs[k].signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0, commitment: 'confirmed' }])
+        got[k] = t ? normRaw(t, sigs[k].signature) : null
       } catch (e) {
-        if ((e as Error).message === 'rate') fail = e as Error
+        if ((e as Error).message === 'rate') limited = true
+        else got[k] = null
       }
-      await sleep(150)
+      await sleep(200)
     }
   }
-  await Promise.all([worker(), worker(), worker()])
-  if (fail && !txs.length) throw fail
+  await Promise.all([worker(), worker()])
+  const gap = got.findIndex((g) => g === undefined)
+  const txs = (gap === -1 ? got : got.slice(0, gap)).filter((g): g is Tx => !!g)
+  if (gap === 0) throw new Error('rate')
+  if (gap > 0) {
+    await sleep(2500)
+    return { src: 'rpc', txs, next: sigs[gap - 1].signature }
+  }
   return { src: 'rpc', txs, next: sigs.length === RPC_PAGE ? sigs[sigs.length - 1].signature : null }
 }
 
