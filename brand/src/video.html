@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css">
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+body{position:relative;background:linear-gradient(180deg,#f4f9f7,#e5efeb);font-family:Manrope,sans-serif;color:#16251f}
+.grid{position:absolute;inset:0;background-image:radial-gradient(#cfe0da 1.6px,transparent 1.8px);background-size:30px 30px;opacity:.65}
+.abs{position:absolute}
+.center{left:0;right:0;text-align:center}
+.kicker{font-family:'IBM Plex Mono';font-size:28px;color:#4b5f59;letter-spacing:.01em}
+.h{font-family:'Bricolage Grotesque';font-weight:700;letter-spacing:-.045em;line-height:.95}
+.teal{color:#0d8a78}
+.card{position:absolute;background:#fff;border:1px solid #d2e1dc;border-radius:22px;box-shadow:0 30px 60px -36px rgba(16,40,34,.45)}
+.mono{font-family:'IBM Plex Mono'}
+.chip{display:inline-block;font-family:'IBM Plex Mono';font-weight:500;color:#a4471f;background:#fbe3d6;border-radius:8px;padding:4px 12px}
+.pill{display:inline-flex;align-items:center;gap:14px;font-family:'IBM Plex Mono';font-size:30px;background:#fff;border:1px solid #cfe0da;border-radius:999px;padding:16px 30px}
+.dotlive{width:14px;height:14px;border-radius:50%;background:#0d8a78;box-shadow:0 0 0 7px rgba(13,138,120,.18)}
+.src-line{font-family:'IBM Plex Mono';font-size:25px;line-height:2;color:#4b5f59;white-space:pre}
+.src-line .t{color:#16251f}
+.lab{font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#7f918b}
+</style></head>
+<body>
+<div class="grid"></div>
+
+<!-- S1 -->
+<div id="s1k" class="abs center kicker" style="top:250px">Every trade on a terminal</div>
+<div id="s1card" class="card" style="left:560px;top:360px;width:800px;height:250px">
+  <div style="position:absolute;left:46px;top:40px" class="lab">Your trade</div>
+  <div style="position:absolute;left:46px;top:86px;font-family:'Bricolage Grotesque';font-weight:700;font-size:62px;letter-spacing:-.03em">Axiom · buy 4.20 SOL</div>
+  <div style="position:absolute;left:46px;top:178px" class="mono"><span style="font-size:26px;color:#7f918b">fee</span></div>
+</div>
+<div id="s1fee" class="abs" style="left:700px;top:530px"><span class="chip" style="font-size:30px">0.0315 SOL</span></div>
+<svg id="s1trail" class="abs" width="1920" height="1080" style="left:0;top:0"><path id="s1path" d="M820 552 C1080 552 1270 470 2050 420" fill="none" stroke="#ec8a5b" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/></svg>
+<div id="s1cap" class="abs center h" style="top:690px;font-size:92px">About 1% leaves. <span class="teal">Every time.</span></div>
+
+<!-- S2 -->
+<div id="s2a" class="abs center h" style="top:300px;font-size:84px">Some tools want your <span style="position:relative;display:inline-block">private key<svg id="s2strike" width="440" height="40" style="position:absolute;left:-10px;top:44px;overflow:visible"><path id="s2sp" d="M0 20 L440 14" stroke="#16251f" stroke-width="9" stroke-linecap="round" fill="none"/></svg></span><br>to skip the fee.</div>
+<div id="s2b" class="abs center h teal" style="top:560px;font-size:120px">REBATE never will.</div>
+<div id="s2c" class="abs center" style="top:760px"><span class="pill"><span class="dotlive"></span>Public address only · 7xKp…3fQa</span></div>
+
+<!-- S3 -->
+<div id="s3t" class="abs center h" style="top:100px;font-size:86px">Every fee you paid, <span class="teal">matched on-chain.</span></div>
+<div id="s3t2" class="abs center h" style="top:100px;font-size:86px">Your share of a weekly pot, <span class="teal">sized in the open.</span></div>
+<svg id="s3svg" class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible">
+  <path id="pIn" d="M650 560 L960 560" fill="none" stroke="#ec8a5b" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/>
+  <path id="pOut" d="M960 560 L1270 560" fill="none" stroke="#0d8a78" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/>
+  <path id="pRet" d="M1460 740 C1460 900 1300 905 960 905 S460 900 460 740" fill="none" stroke="#0d8a78" stroke-width="3" stroke-dasharray="10 11" stroke-linecap="round" opacity=".8"/>
+</svg>
+<div id="s3src" class="card" style="left:250px;top:390px;width:400px;height:350px">
+  <div style="position:absolute;left:34px;top:30px;right:34px;display:flex;justify-content:space-between" class="lab"><span>Fee out</span><span style="text-transform:none;letter-spacing:0;font-family:'IBM Plex Mono';font-weight:400">example wallet</span></div>
+  <div style="position:absolute;left:34px;top:80px" class="src-line"><span class="t">Axiom  buy   4.20</span>
+  fee <span class="chip" style="font-size:22px;padding:1px 8px">0.0315</span>
+<span class="t">GMGN   sell  6.10</span>
+  fee <span class="chip" style="font-size:22px;padding:1px 8px">0.0427</span>
+<span class="t">30d fees   1.384</span></div>
+</div>
+<div id="s3lens" class="abs" style="left:760px;top:360px;width:400px;height:400px">
+  <svg viewBox="0 0 420 420" width="400" height="400" style="overflow:visible">
+    <defs>
+      <radialGradient id="glass" cx="42%" cy="36%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef7f4"/><stop offset="1" stop-color="#cfe6df"/></radialGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#0d8a78" stop-opacity="0"/><stop offset=".82" stop-color="#0d8a78" stop-opacity=".25"/><stop offset="1" stop-color="#0d8a78" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle id="lglow" cx="210" cy="210" r="214" fill="url(#glow)" opacity="0"/>
+    <circle cx="210" cy="210" r="204" fill="#ffffff" stroke="#d2e1dc" stroke-width="1.5"/>
+    <g id="lring"><line x1="396.0" y1="210.0" x2="408.0" y2="210.0" stroke="#16251f" stroke-width="2"/><line x1="395.3" y1="226.2" x2="401.3" y2="226.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="393.2" y1="242.3" x2="399.1" y2="243.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="389.7" y1="258.1" x2="395.5" y2="259.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="384.8" y1="273.6" x2="390.4" y2="275.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="378.6" y1="288.6" x2="384.0" y2="291.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="371.1" y1="303.0" x2="381.5" y2="309.0" stroke="#16251f" stroke-width="2"/><line x1="362.4" y1="316.7" x2="367.3" y2="320.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="352.5" y1="329.6" x2="357.1" y2="333.4" stroke="#9fb8b1" stroke-width="1.2"/><line x1="341.5" y1="341.5" x2="345.8" y2="345.8" stroke="#9fb8b1" stroke-width="1.2"/><line x1="329.6" y1="352.5" x2="333.4" y2="357.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="316.7" y1="362.4" x2="320.1" y2="367.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="303.0" y1="371.1" x2="309.0" y2="381.5" stroke="#16251f" stroke-width="2"/><line x1="288.6" y1="378.6" x2="291.1" y2="384.0" stroke="#9fb8b1" stroke-width="1.2"/><line x1="273.6" y1="384.8" x2="275.7" y2="390.4" stroke="#9fb8b1" stroke-width="1.2"/><line x1="258.1" y1="389.7" x2="259.7" y2="395.5" stroke="#9fb8b1" stroke-width="1.2"/><line x1="242.3" y1="393.2" x2="243.3" y2="399.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="226.2" y1="395.3" x2="226.7" y2="401.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="210.0" y1="396.0" x2="210.0" y2="408.0" stroke="#16251f" stroke-width="2"/><line x1="193.8" y1="395.3" x2="193.3" y2="401.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="177.7" y1="393.2" x2="176.7" y2="399.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="161.9" y1="389.7" x2="160.3" y2="395.5" stroke="#9fb8b1" stroke-width="1.2"/><line x1="146.4" y1="384.8" x2="144.3" y2="390.4" stroke="#9fb8b1" stroke-width="1.2"/><line x1="131.4" y1="378.6" x2="128.9" y2="384.0" stroke="#9fb8b1" stroke-width="1.2"/><line x1="117.0" y1="371.1" x2="111.0" y2="381.5" stroke="#16251f" stroke-width="2"/><line x1="103.3" y1="362.4" x2="99.9" y2="367.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="90.4" y1="352.5" x2="86.6" y2="357.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="78.5" y1="341.5" x2="74.2" y2="345.8" stroke="#9fb8b1" stroke-width="1.2"/><line x1="67.5" y1="329.6" x2="62.9" y2="333.4" stroke="#9fb8b1" stroke-width="1.2"/><line x1="57.6" y1="316.7" x2="52.7" y2="320.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="48.9" y1="303.0" x2="38.5" y2="309.0" stroke="#16251f" stroke-width="2"/><line x1="41.4" y1="288.6" x2="36.0" y2="291.1" stroke="#9fb8b1" stroke-width="1.2"/><line x1="35.2" y1="273.6" x2="29.6" y2="275.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="30.3" y1="258.1" x2="24.5" y2="259.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="26.8" y1="242.3" x2="20.9" y2="243.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="24.7" y1="226.2" x2="18.7" y2="226.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="24.0" y1="210.0" x2="12.0" y2="210.0" stroke="#16251f" stroke-width="2"/><line x1="24.7" y1="193.8" x2="18.7" y2="193.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="26.8" y1="177.7" x2="20.9" y2="176.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="30.3" y1="161.9" x2="24.5" y2="160.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="35.2" y1="146.4" x2="29.6" y2="144.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="41.4" y1="131.4" x2="36.0" y2="128.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="48.9" y1="117.0" x2="38.5" y2="111.0" stroke="#16251f" stroke-width="2"/><line x1="57.6" y1="103.3" x2="52.7" y2="99.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="67.5" y1="90.4" x2="62.9" y2="86.6" stroke="#9fb8b1" stroke-width="1.2"/><line x1="78.5" y1="78.5" x2="74.2" y2="74.2" stroke="#9fb8b1" stroke-width="1.2"/><line x1="90.4" y1="67.5" x2="86.6" y2="62.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="103.3" y1="57.6" x2="99.9" y2="52.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="117.0" y1="48.9" x2="111.0" y2="38.5" stroke="#16251f" stroke-width="2"/><line x1="131.4" y1="41.4" x2="128.9" y2="36.0" stroke="#9fb8b1" stroke-width="1.2"/><line x1="146.4" y1="35.2" x2="144.3" y2="29.6" stroke="#9fb8b1" stroke-width="1.2"/><line x1="161.9" y1="30.3" x2="160.3" y2="24.5" stroke="#9fb8b1" stroke-width="1.2"/><line x1="177.7" y1="26.8" x2="176.7" y2="20.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="193.8" y1="24.7" x2="193.3" y2="18.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="210.0" y1="24.0" x2="210.0" y2="12.0" stroke="#16251f" stroke-width="2"/><line x1="226.2" y1="24.7" x2="226.7" y2="18.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="242.3" y1="26.8" x2="243.3" y2="20.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="258.1" y1="30.3" x2="259.7" y2="24.5" stroke="#9fb8b1" stroke-width="1.2"/><line x1="273.6" y1="35.2" x2="275.7" y2="29.6" stroke="#9fb8b1" stroke-width="1.2"/><line x1="288.6" y1="41.4" x2="291.1" y2="36.0" stroke="#9fb8b1" stroke-width="1.2"/><line x1="303.0" y1="48.9" x2="309.0" y2="38.5" stroke="#16251f" stroke-width="2"/><line x1="316.7" y1="57.6" x2="320.1" y2="52.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="329.6" y1="67.5" x2="333.4" y2="62.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="341.5" y1="78.5" x2="345.8" y2="74.2" stroke="#9fb8b1" stroke-width="1.2"/><line x1="352.5" y1="90.4" x2="357.1" y2="86.6" stroke="#9fb8b1" stroke-width="1.2"/><line x1="362.4" y1="103.3" x2="367.3" y2="99.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="371.1" y1="117.0" x2="381.5" y2="111.0" stroke="#16251f" stroke-width="2"/><line x1="378.6" y1="131.4" x2="384.0" y2="128.9" stroke="#9fb8b1" stroke-width="1.2"/><line x1="384.8" y1="146.4" x2="390.4" y2="144.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="389.7" y1="161.9" x2="395.5" y2="160.3" stroke="#9fb8b1" stroke-width="1.2"/><line x1="393.2" y1="177.7" x2="399.1" y2="176.7" stroke="#9fb8b1" stroke-width="1.2"/><line x1="395.3" y1="193.8" x2="401.3" y2="193.3" stroke="#9fb8b1" stroke-width="1.2"/></g>
+    <circle cx="210" cy="210" r="170" fill="none" stroke="#bfd3cd" stroke-width="1.2"/>
+    <g id="lring2"><circle cx="210" cy="210" r="156" fill="none" stroke="#0d8a78" stroke-width="2.4" stroke-dasharray="3 10" opacity=".55"/></g>
+    <circle cx="210" cy="210" r="140" fill="url(#glass)" stroke="#fff" stroke-width="4"/>
+    <path d="M120 150 A110 110 0 0 1 200 92" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".95"/>
+    <g transform="translate(210 212) scale(2.5) translate(-32 -33)"><path d="M50.58 29.05 A19.00 19.00 0 1 1 33.99 14.10 L34.44 9.78 L42.10 18.22 L32.85 24.89 L33.31 20.57 A12.50 12.50 0 1 0 44.23 30.40 Z" fill="#16251f"/><path d="M27.40 33.00 a4.60 4.60 0 1 0 9.20 0 a4.60 4.60 0 1 0 -9.20 0 Z" fill="#ec8a5b"/></g>
+  </svg>
+</div>
+<div id="s3ev" class="card" style="left:1270px;top:390px;width:400px;height:350px">
+  <div style="position:absolute;left:34px;top:32px;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#0b6b5d"><span style="width:11px;height:11px;border-radius:50%;background:#0d8a78"></span>Fee back · week 48</div>
+  <div style="position:absolute;left:34px;top:88px" class="h"><span id="s3amt" style="font-size:84px;color:#0d8a78">0.214</span><span style="font-size:56px"> SOL</span></div>
+  <div style="position:absolute;left:34px;top:200px;font-size:24px;line-height:1.5;color:#4b5f59">Your share of this week's pot,<br>from 31 verified fee payments.</div>
+</div>
+<div id="s3chip" class="abs" style="left:0;right:0;top:880px;text-align:center"><span class="pill" style="font-size:22px;padding:10px 22px;color:#0b6b5d">back to 7xKp…3fQa</span></div>
+<svg id="s3dots" class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"></svg>
+
+<!-- S4 -->
+<div id="s4f" class="abs center" style="top:380px">
+  <div class="lab" style="font-size:22px;margin-bottom:30px">The formula, in the open</div>
+  <div class="mono" style="display:inline-block;font-size:44px;background:#16251f;color:#eef8f5;border-radius:18px;padding:34px 48px">rebate = min( 50% × your fees , pot × your share )</div>
+  <div style="font-size:30px;color:#4b5f59;margin-top:34px">The pot fills from REBATE's own LaunchLab fees.</div>
+</div>
+<div id="s4end" class="abs center" style="top:250px">
+  <div style="display:flex;justify-content:center;align-items:center;gap:36px">
+    <svg width="150" height="150" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#13201e"/><path d="M50.58 29.05 A19.00 19.00 0 1 1 33.99 14.10 L34.44 9.78 L42.10 18.22 L32.85 24.89 L33.31 20.57 A12.50 12.50 0 1 0 44.23 30.40 Z" fill="#f4faf8"/><path d="M27.40 33.00 a4.60 4.60 0 1 0 9.20 0 a4.60 4.60 0 1 0 -9.20 0 Z" fill="#ef8a5a"/></svg>
+    <div class="h" style="font-size:200px;letter-spacing:-.055em">REBATE</div>
+  </div>
+  <div class="h" style="font-size:70px;margin-top:40px">Your terminal fees, <span class="teal">paid back.</span></div>
+  <div style="margin-top:56px"><span class="pill"><span class="dotlive"></span>Live · $REBATE on Raydium LaunchLab</span></div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
+const eo = (x) => 1 - Math.pow(1 - clamp(x), 3)
+const eio = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }
+const win = (t, a, b, fi = .5, fo = .4) => Math.min(eo((t - a) / fi), 1 - eo((t - (b - fo)) / fo))
+function show(id, o, dy = 0, sc = 1) {
+  const e = $(id); e.style.opacity = o; e.style.transform = `translateY(${dy}px) scale(${sc})`; e.style.visibility = o <= 0.001 ? 'hidden' : 'visible'
+}
+const NS = 'http://www.w3.org/2000/svg'
+const dots = []
+for (let i = 0; i < 4; i++) {
+  const g = document.createElementNS(NS, 'g')
+  const h = document.createElementNS(NS, 'circle'); h.setAttribute('r', 20); h.setAttribute('opacity', .2)
+  const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 10); c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', 3.5)
+  g.append(h, c); $('s3dots').append(g); dots.push({ g, h, c })
+}
+const pIn = $('pIn'), pOut = $('pOut'), pRet = $('pRet')
+const L1 = pIn.getTotalLength(), L2 = pOut.getTotalLength(), L3 = pRet.getTotalLength()
+const s1p = $('s1path'), S1L = s1p.getTotalLength()
+
+window.render = (t) => {
+  // S1 0–4.0
+  show('s1k', win(t, .1, 4.0), (1 - eo((t - .1) / .6)) * 20)
+  show('s1card', win(t, .3, 4.0), (1 - eo((t - .3) / .6)) * 30)
+  const fly = eio((t - 1.3) / 1.4)
+  const fp = s1p.getPointAtLength(fly * S1L)
+  const f = $('s1fee'); f.style.left = (fp.x - 120) + 'px'; f.style.top = (fp.y - 22) + 'px'
+  f.style.opacity = Math.min(win(t, .5, 4.0), 1 - clamp((fly - .8) / .2)); f.style.transform = `rotate(${fly * 8}deg)`
+  $('s1trail').style.opacity = clamp((t - 1.4) / .3) * win(t, 1.3, 4.0)
+  s1p.style.strokeDasharray = `3 12`; s1p.style.strokeDashoffset = 0
+  s1p.setAttribute('stroke-opacity', 1)
+  $('s1path').style.clipPath = ''
+  $('s1trail').querySelector('path').setAttribute('d', 'M820 552 C1080 552 1270 470 2050 420')
+  $('s1trail').style.webkitMaskImage = `linear-gradient(90deg,#000 ${fly * 100}%,transparent ${fly * 100 + 2}%)`
+  show('s1cap', win(t, 2.2, 4.0), (1 - eo((t - 2.2) / .6)) * 24)
+
+  // S2 4.0–7.6
+  show('s2a', win(t, 4.15, 7.6), (1 - eo((t - 4.15) / .6)) * 24)
+  const st = eio((t - 5.0) / .45)
+  $('s2sp').setAttribute('d', `M0 20 L${440 * st} ${20 - 6 * st}`); $('s2strike').style.opacity = st > 0 ? 1 : 0
+  show('s2b', win(t, 5.55, 7.6), (1 - eo((t - 5.55) / .6)) * 30, .96 + .04 * eo((t - 5.55) / .6))
+  show('s2c', win(t, 6.2, 7.6), (1 - eo((t - 6.2) / .6)) * 20)
+
+  // S3 7.6–13.6
+  const s3 = win(t, 7.6, 13.6)
+  show('s3t', Math.min(s3, 1 - eo((t - 10.6) / .4)), (1 - eo((t - 7.6) / .6)) * 20)
+  show('s3t2', Math.min(s3, eo((t - 10.9) / .5)), (1 - eo((t - 10.9) / .5)) * 20)
+  show('s3src', s3, (1 - eo((t - 7.8) / .6)) * 40)
+  show('s3lens', s3, 0, .9 + .1 * eo((t - 7.7) / .7))
+  show('s3ev', s3, (1 - eo((t - 8.0) / .6)) * 40)
+  show('s3chip', Math.min(s3, eo((t - 9.4) / .5)))
+  $('s3svg').style.opacity = s3; $('s3dots').style.opacity = s3
+  $('lring').setAttribute('transform', `rotate(${t * 9} 210 210)`)
+  $('lring2').setAttribute('transform', `rotate(${-t * 14} 210 210)`)
+  const amt = 0.214 * eo((t - 9.6) / 1.6)
+  $('s3amt').textContent = amt.toFixed(3)
+  const T = L1 + L2 + L3, base = Math.max(0, t - 8.2) * 330
+  let glow = 0
+  dots.forEach((d, i) => {
+    let s = base - i * T / 4
+    if (s < 0) { d.g.setAttribute('opacity', 0); return }
+    s = s % T
+    let p, col
+    if (s < L1) { p = pIn.getPointAtLength(s); col = '#ec8a5b' }
+    else if (s < L1 + L2) { p = pOut.getPointAtLength(s - L1); col = '#0d8a78'; glow = Math.max(glow, 1 - (s - L1) / 140) }
+    else { p = pRet.getPointAtLength(s - L1 - L2); col = '#0d8a78' }
+    d.g.setAttribute('transform', `translate(${p.x} ${p.y})`); d.g.setAttribute('opacity', Math.min(1, Math.min(s, T - s) / 50))
+    d.c.setAttribute('fill', col); d.h.setAttribute('fill', col)
+  })
+  $('lglow').setAttribute('opacity', clamp(glow))
+
+  // S4 13.6–18
+  show('s4f', win(t, 13.75, 15.9), (1 - eo((t - 13.75) / .6)) * 24)
+  show('s4end', win(t, 16.0, 99), (1 - eo((t - 16.0) / .7)) * 30, .97 + .03 * eo((t - 16.0) / .7))
+}
+window.render(0)
+</script>
+</body></html>
