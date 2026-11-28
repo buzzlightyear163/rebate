@@ -16,7 +16,7 @@ export const brand = {
   xUrl: 'https://x.com/',
   /** Token strip (hero + footer). address: '' hides the strip. */
   token: {
-    address: '',
+    address: 'DfhLu82HY7v8Pzs2nnH5XVskS4imZL2jjFCr6z74u3hC',
     url: (address: string) => `https://raydium.io/launchpad/token/?mint=${address}`,
     linkLabel: 'View on Raydium LaunchLab',
   },

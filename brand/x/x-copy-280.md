@@ -37,7 +37,7 @@ No keys. Ever.
 ```
 Svar 1 – CA (70/280):
 ```text
-CA: [CA]
+CA: DfhLu82HY7v8Pzs2nnH5XVskS4imZL2jjFCr6z74u3hC
 
 This is the only CA.
 ```
@@ -59,7 +59,7 @@ REBATE in one line: a weekly pot filled by our own LaunchLab fees. Your share is
 
 Check yours with a public address. Nothing to connect.
 
-CA: [CA]
+CA: DfhLu82HY7v8Pzs2nnH5XVskS4imZL2jjFCr6z74u3hC
 [länk]
 ```
 2. Dag 1–2 – Check fees (240/280), bifoga skärmdump av /check:
